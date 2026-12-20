@@ -1181,3 +1181,1500 @@ body::after {
         font-size: 43px;
     }
 }
+
+
+/* ===== QUIZ MASTER PRO — PREMIUM SUBJECTS ===== */
+
+.subjects-grid {
+    width: 100%;
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.subject-card {
+    position: relative;
+    min-height: 185px;
+    padding: 25px 18px;
+    border: 1px solid rgba(116, 161, 255, .22);
+    border-radius: 25px;
+    background: linear-gradient(145deg, #172b4b 0%, #101a30 55%, #0b1222 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 17px;
+    color: white;
+    cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+    transition: .35s ease;
+}
+
+.subject-card::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 145, 255, .22), transparent 70%);
+    top: -100px;
+    right: -80px;
+    z-index: -1;
+    transition: .4s ease;
+}
+
+.subject-card::after {
+    content: "";
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #48b8ff, #a78bfa, transparent);
+    opacity: .65;
+    transition: .35s ease;
+}
+
+.subject-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(82, 183, 255, .8);
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, .35),
+        0 0 25px rgba(37, 147, 255, .15);
+}
+
+.subject-card:hover::before {
+    transform: scale(1.8);
+}
+
+.subject-card:hover::after {
+    left: 5%;
+    right: 5%;
+    opacity: 1;
+}
+
+.subject-icon {
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 23px;
+    background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.035));
+    border: 1px solid rgba(255,255,255,.13);
+    font-size: 42px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    transition: .35s ease;
+}
+
+.subject-card:hover .subject-icon {
+    transform: scale(1.1) rotate(-4deg);
+    box-shadow: 0 0 25px rgba(67, 167, 255, .2);
+}
+
+.subject-name {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    text-align: center;
+    line-height: 1.5;
+    text-shadow: 0 2px 10px rgba(0,0,0,.3);
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+    .subjects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px;
+    }
+
+    .subject-card {
+        min-height: 165px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .subjects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 5px;
+        margin-top: 25px;
+    }
+
+    .subject-card {
+        min-height: 145px;
+        padding: 15px 8px;
+        border-radius: 19px;
+    }
+
+    .subject-icon {
+        width: 58px;
+        height: 58px;
+        font-size: 32px;
+        border-radius: 17px;
+    }
+
+    .subject-name {
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================
+   QUIZ MASTER PRO — PREMIUM HEADER
+========================================= */
+
+#homeScreen,
+#subjectScreen {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    padding: 110px 6% 65px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* განათებული ფონური ეფექტები */
+
+#homeScreen::before,
+#subjectScreen::before {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    top: -220px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(
+        circle,
+        rgba(54, 113, 255, .19),
+        rgba(112, 65, 255, .08) 45%,
+        transparent 70%
+    );
+    filter: blur(25px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+#homeScreen::after,
+#subjectScreen::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: -180px;
+    bottom: -170px;
+    background: radial-gradient(
+        circle,
+        rgba(0, 190, 255, .12),
+        transparent 70%
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* QM ლოგო */
+
+#homeScreen .logo,
+#homeScreen .brand-logo {
+    font-size: 19px;
+    font-weight: 1000;
+    letter-spacing: 9px;
+    color: #75c8ff;
+    text-shadow: 0 0 25px rgba(65, 160, 255, .55);
+    margin-bottom: 28px;
+}
+
+/* მთავარი სათაური */
+
+#homeScreen h1 {
+    max-width: 1000px;
+    font-size: clamp(48px, 8vw, 100px);
+    line-height: 1.05;
+    font-weight: 1000;
+    letter-spacing: -5px;
+    text-align: center;
+    margin: 10px 0 25px;
+    color: #ffffff;
+    background: linear-gradient(
+        110deg,
+        #ffffff 10%,
+        #a8caff 45%,
+        #9d8bff 90%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 8px 35px rgba(80, 120, 255, .2));
+}
+
+/* ზედა პატარა წარწერა */
+
+#homeScreen .subtitle,
+#homeScreen .eyebrow {
+    color: #7ebaff;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* აღწერა */
+
+#homeScreen p {
+    max-width: 650px;
+    color: #aebbd3;
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.8;
+    text-align: center;
+    margin: 0 auto 38px;
+}
+
+/* მთავარი ღილაკების განლაგება */
+
+#homeScreen #startButton,
+#homeScreen #resetButton {
+    min-height: 64px;
+    padding: 0 38px;
+    border-radius: 17px;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: .3px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+/* დაწყების ღილაკი */
+
+#startButton {
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.25);
+    background: linear-gradient(115deg, #287cff, #704bff);
+    box-shadow:
+        0 12px 35px rgba(58, 105, 255, .3),
+        inset 0 1px 0 rgba(255,255,255,.25);
+}
+
+#startButton:hover {
+    transform: translateY(-5px) scale(1.025);
+    box-shadow:
+        0 18px 45px rgba(75, 105, 255, .45),
+        0 0 25px rgba(100, 90, 255, .2);
+}
+
+/* ნულიდან დაწყება */
+
+#resetButton {
+    color: #c8d7f1;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(160,190,255,.17);
+    backdrop-filter: blur(15px);
+}
+
+#resetButton:hover {
+    color: #fff;
+    background: rgba(90,125,255,.13);
+    border-color: rgba(105,165,255,.55);
+    transform: translateY(-3px);
+}
+
+/* საგნების გვერდი */
+
+#subjectScreen {
+    justify-content: flex-start;
+}
+
+/* STEP 01 */
+
+#subjectScreen .step-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    margin: 0 auto 20px;
+    border-radius: 50px;
+    color: #83caff;
+    background: linear-gradient(
+        120deg,
+        rgba(48,135,255,.15),
+        rgba(126,78,255,.12)
+    );
+    border: 1px solid rgba(100,165,255,.24);
+    box-shadow: 0 5px 25px rgba(50,100,255,.08);
+    font-size: 11px;
+    font-weight: 1000;
+    letter-spacing: 4px;
+}
+
+/* აირჩიე საგანი */
+
+#subjectScreen h2 {
+    width: 100%;
+    color: #fff;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 1000;
+    letter-spacing: -2px;
+    text-align: center;
+    margin: 0 0 15px;
+    text-shadow: 0 5px 35px rgba(85,130,255,.2);
+}
+
+/* აღწერა */
+
+#subjectScreen p {
+    color: #9eacc7;
+    font-size: 16px;
+    line-height: 1.7;
+    text-align: center;
+    margin: 0 auto 40px;
+}
+
+/* უკან დაბრუნების ღილაკი */
+
+.back-button {
+    position: absolute;
+    top: 30px;
+    left: 35px;
+    z-index: 20;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 46px;
+    padding: 0 20px;
+
+    color: #c8d8f2;
+    background: rgba(20,30,55,.65);
+    border: 1px solid rgba(135,170,230,.17);
+    border-radius: 14px;
+
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+
+    backdrop-filter: blur(15px);
+    transition: .3s ease;
+}
+
+.back-button:hover {
+    color: #fff;
+    background: rgba(55,115,255,.18);
+    border-color: rgba(90,165,255,.55);
+    box-shadow: 0 8px 25px rgba(50,110,255,.15);
+    transform: translateX(-5px);
+}
+
+/* ანიმაცია */
+
+@keyframes headerAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#homeScreen h1,
+#homeScreen p,
+#homeScreen #startButton,
+#homeScreen #resetButton,
+#subjectScreen h2,
+#subjectScreen p,
+#subjectScreen .step-label {
+    animation: headerAppear .7s ease both;
+}
+
+/* ტელეფონის ვერსია */
+
+@media (max-width: 600px) {
+    #homeScreen,
+    #subjectScreen {
+        padding: 95px 18px 45px;
+    }
+
+    #homeScreen h1 {
+        font-size: clamp(43px, 12vw, 65px);
+        letter-spacing: -2.5px;
+    }
+
+    #homeScreen p {
+        font-size: 15px;
+        margin-bottom: 30px;
+    }
+
+    #homeScreen #startButton,
+    #homeScreen #resetButton {
+        width: 100%;
+        max-width: 360px;
+        margin-bottom: 12px;
+    }
+
+    .back-button {
+        top: 16px;
+        left: 16px;
+        min-height: 42px;
+        padding: 0 15px;
+    }
+
+    #subjectScreen h2 {
+        font-size: 38px;
+    }
+}
+
+
+/* =========================================
+   QUIZ MASTER PRO — DIFFICULTY SCREEN
+========================================= */
+
+#difficultyScreen {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    padding: 110px 6% 65px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+#difficultyScreen::before {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    top: -230px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(
+        circle,
+        rgba(55,125,255,.18),
+        rgba(120,65,255,.08) 45%,
+        transparent 70%
+    );
+    filter: blur(25px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* სათაური */
+
+#difficultyScreen h2 {
+    color: #fff;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 1000;
+    letter-spacing: -2px;
+    text-align: center;
+    margin: 0 0 15px;
+    text-shadow: 0 5px 35px rgba(85,130,255,.2);
+}
+
+/* აღწერა */
+
+#difficultyScreen p {
+    color: #9eacc7;
+    font-size: 16px;
+    text-align: center;
+    line-height: 1.7;
+    margin: 0 auto 42px;
+}
+
+/* სირთულეების განლაგება */
+
+#difficultyContainer {
+    width: 100%;
+    max-width: 850px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin: 0 auto;
+}
+
+/* სირთულის ბარათები */
+
+.difficulty-card {
+    position: relative;
+    min-height: 245px;
+    padding: 32px 28px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    color: #fff;
+    background: linear-gradient(
+        145deg,
+        rgba(24,36,65,.94),
+        rgba(13,20,40,.96)
+    );
+
+    border: 1px solid rgba(130,165,230,.16);
+    border-radius: 25px;
+
+    box-shadow:
+        0 15px 45px rgba(0,0,0,.2),
+        inset 0 1px 0 rgba(255,255,255,.05);
+
+    cursor: pointer;
+    transition: .35s ease;
+    overflow: hidden;
+}
+
+.difficulty-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at top,
+        rgba(60,130,255,.17),
+        transparent 65%
+    );
+    opacity: 0;
+    transition: .35s ease;
+    pointer-events: none;
+}
+
+.difficulty-card:hover:not(:disabled) {
+    transform: translateY(-8px);
+    border-color: rgba(100,165,255,.55);
+    box-shadow:
+        0 22px 55px rgba(35,90,220,.16),
+        0 0 30px rgba(80,100,255,.08);
+}
+
+.difficulty-card:hover:not(:disabled)::before {
+    opacity: 1;
+}
+
+.difficulty-card:disabled {
+    opacity: .38;
+    cursor: not-allowed;
+    filter: grayscale(.7);
+}
+
+/* ბარათის სათაური */
+
+.difficulty-card .difficulty-title {
+    position: relative;
+    z-index: 1;
+    font-size: 27px;
+    font-weight: 1000;
+    letter-spacing: -.5px;
+}
+
+/* ბარათის აღწერა */
+
+.difficulty-card .difficulty-description {
+    position: relative;
+    z-index: 1;
+    color: #aabbd8;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* დარჩენილი კითხვები */
+
+.difficulty-card .difficulty-count {
+    position: relative;
+    z-index: 1;
+    margin-top: 12px;
+    padding: 10px 17px;
+    border-radius: 12px;
+
+    color: #8bcaff;
+    background: rgba(60,135,255,.12);
+    border: 1px solid rgba(90,160,255,.18);
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* საშუალო სირთულე */
+
+.difficulty-card[data-difficulty="medium"] {
+    border-color: rgba(40,190,150,.2);
+}
+
+.difficulty-card[data-difficulty="medium"] .difficulty-title {
+    color: #65e2bd;
+}
+
+.difficulty-card[data-difficulty="medium"]:hover:not(:disabled) {
+    border-color: rgba(65,220,175,.55);
+    box-shadow: 0 20px 50px rgba(30,190,140,.12);
+}
+
+/* რთული სირთულე */
+
+.difficulty-card[data-difficulty="hard"] {
+    border-color: rgba(160,100,255,.22);
+}
+
+.difficulty-card[data-difficulty="hard"] .difficulty-title {
+    color: #b99aff;
+}
+
+.difficulty-card[data-difficulty="hard"]:hover:not(:disabled) {
+    border-color: rgba(165,120,255,.6);
+    box-shadow: 0 20px 50px rgba(130,75,255,.14);
+}
+
+/* უკან ღილაკი */
+
+#difficultyScreen .back-button {
+    position: absolute;
+    top: 30px;
+    left: 35px;
+}
+
+/* გამოჩენის ანიმაცია */
+
+#difficultyContainer .difficulty-card {
+    animation: difficultyAppear .6s ease both;
+}
+
+#difficultyContainer .difficulty-card:nth-child(2) {
+    animation-delay: .12s;
+}
+
+@keyframes difficultyAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ტელეფონი */
+
+@media (max-width: 650px) {
+    #difficultyScreen {
+        padding: 95px 18px 45px;
+    }
+
+    #difficultyScreen h2 {
+        font-size: 39px;
+    }
+
+    #difficultyScreen p {
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+
+    #difficultyContainer {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        gap: 17px;
+    }
+
+    .difficulty-card {
+        min-height: 205px;
+        padding: 25px 20px;
+    }
+
+    #difficultyScreen .back-button {
+        top: 16px;
+        left: 16px;
+    }
+}
+
+
+/* =========================================
+   QUIZ MASTER PRO — QUESTION COUNT SCREEN
+========================================= */
+
+#countScreen {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    padding: 110px 6% 65px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+#countScreen::before {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    top: -230px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(
+        circle,
+        rgba(55,125,255,.18),
+        rgba(120,65,255,.08) 45%,
+        transparent 70%
+    );
+    filter: blur(25px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* სათაური */
+
+#countScreen h2 {
+    color: #fff;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 1000;
+    letter-spacing: -2px;
+    text-align: center;
+    margin: 0 0 15px;
+    text-shadow: 0 5px 35px rgba(85,130,255,.2);
+}
+
+/* აღწერა */
+
+#countScreen p {
+    color: #9eacc7;
+    font-size: 16px;
+    line-height: 1.7;
+    text-align: center;
+    margin: 0 auto 40px;
+}
+
+/* კითხვების რაოდენობის ბარათები */
+
+#questionCountContainer {
+    width: 100%;
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 17px;
+    margin: 0 auto 30px;
+}
+
+.count-card {
+    position: relative;
+    min-height: 155px;
+    padding: 22px 12px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    color: #fff;
+    background: linear-gradient(
+        145deg,
+        rgba(25,39,72,.96),
+        rgba(12,19,39,.98)
+    );
+
+    border: 1px solid rgba(130,165,230,.17);
+    border-radius: 21px;
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,.2),
+        inset 0 1px 0 rgba(255,255,255,.05);
+
+    cursor: pointer;
+    transition: .3s ease;
+    overflow: hidden;
+}
+
+.count-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at top,
+        rgba(65,135,255,.2),
+        transparent 70%
+    );
+    opacity: 0;
+    transition: .3s ease;
+    pointer-events: none;
+}
+
+.count-card:hover:not(:disabled) {
+    transform: translateY(-8px);
+    border-color: rgba(100,165,255,.6);
+    box-shadow:
+        0 18px 40px rgba(45,100,255,.15),
+        0 0 25px rgba(80,100,255,.08);
+}
+
+.count-card:hover:not(:disabled)::before {
+    opacity: 1;
+}
+
+.count-card:active:not(:disabled) {
+    transform: scale(.96);
+}
+
+.count-card:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+    filter: grayscale(.8);
+}
+
+/* რაოდენობის ციფრი */
+
+.count-card .count-number {
+    position: relative;
+    z-index: 1;
+    font-size: 43px;
+    font-weight: 1000;
+    line-height: 1;
+    color: #8dbaff;
+    text-shadow: 0 0 22px rgba(65,135,255,.25);
+}
+
+/* კითხვა */
+
+.count-card .count-label {
+    position: relative;
+    z-index: 1;
+    color: #aebed8;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* ხელმისაწვდომი კითხვების ინფორმაცია */
+
+#availableQuestionsInfo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 13px 22px;
+    margin: 8px auto 25px;
+
+    color: #82d6bd;
+    background: rgba(40,190,145,.09);
+    border: 1px solid rgba(65,215,170,.2);
+    border-radius: 14px;
+
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* უკან ღილაკი */
+
+#countScreen .back-button {
+    position: absolute;
+    top: 30px;
+    left: 35px;
+}
+
+/* ანიმაცია */
+
+#questionCountContainer .count-card {
+    animation: countAppear .55s ease both;
+}
+
+#questionCountContainer .count-card:nth-child(2) {
+    animation-delay: .07s;
+}
+
+#questionCountContainer .count-card:nth-child(3) {
+    animation-delay: .14s;
+}
+
+#questionCountContainer .count-card:nth-child(4) {
+    animation-delay: .21s;
+}
+
+#questionCountContainer .count-card:nth-child(5) {
+    animation-delay: .28s;
+}
+
+@keyframes countAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ტაბლეტი */
+
+@media (max-width: 850px) {
+    #questionCountContainer {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ტელეფონი */
+
+@media (max-width: 600px) {
+    #countScreen {
+        padding: 95px 18px 45px;
+    }
+
+    #countScreen h2 {
+        font-size: 38px;
+    }
+
+    #countScreen p {
+        font-size: 14px;
+        margin-bottom: 28px;
+    }
+
+    #questionCountContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .count-card {
+        min-height: 135px;
+    }
+
+    .count-card .count-number {
+        font-size: 37px;
+    }
+
+    #countScreen .back-button {
+        top: 16px;
+        left: 16px;
+    }
+}
+
+
+
+/* ==========================================
+   QUIZ MASTER PRO — ALL 12 SUBJECTS
+   PREMIUM QUIZ DESIGN
+========================================== */
+
+#quizScreen {
+    min-height: 100vh;
+    padding: 55px 6%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background:
+        radial-gradient(circle at 15% 10%, #172b55 0%, transparent 35%),
+        radial-gradient(circle at 90% 85%, #291849 0%, transparent 35%),
+        #070b16;
+    color: #fff;
+}
+
+/* SUBJECT TITLE */
+
+#quizSubject {
+    font-size: 19px;
+    font-weight: 900;
+    color: #9ebaff;
+    text-align: center;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+/* QUESTION PROGRESS */
+
+#questionNumber,
+#totalQuestions {
+    color: #a9baff;
+    font-weight: 900;
+}
+
+#quizScreen #progressBar {
+    background: linear-gradient(90deg, #477cff, #a16aff);
+    border-radius: 30px;
+    box-shadow: 0 0 18px #586cff80;
+    transition: width .4s ease;
+}
+
+#progressText {
+    color: #9aa8c5;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* QUESTION TEXT */
+
+#questionText {
+    width: 100%;
+    color: #f7f8ff;
+    font-size: clamp(21px, 3vw, 30px);
+    line-height: 1.6;
+    font-weight: 850;
+    text-align: center;
+    margin: 0;
+}
+
+#quizScreen h3 {
+    color: #8ea7ff;
+    letter-spacing: 3px;
+}
+
+/* ANSWERS GRID */
+
+#answersContainer {
+    width: 100%;
+    max-width: 950px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 30px auto;
+}
+
+/* ANSWER BUTTONS */
+
+#answersContainer button {
+    min-height: 85px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    text-align: left;
+
+    color: #edf1ff;
+    background: linear-gradient(145deg, #172238, #101827);
+    border: 1px solid #30415f;
+    border-radius: 18px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 750;
+
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+/* ANSWER HOVER */
+
+#answersContainer button:hover:not(:disabled) {
+    transform: translateY(-4px);
+    border-color: #7895ff;
+    background: linear-gradient(145deg, #23365b, #182744);
+    box-shadow: 0 12px 30px #426aff25;
+}
+
+/* ANSWER CLICK */
+
+#answersContainer button:active:not(:disabled) {
+    transform: scale(.98);
+}
+
+/* LETTER LABEL */
+
+#answersContainer button .answer-letter {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+
+    color: #b9caff;
+    background: #293c65;
+    border: 1px solid #4968a7;
+
+    font-size: 15px;
+    font-weight: 950;
+}
+
+/* SELECTED ANSWER */
+
+#answersContainer button.selected {
+    border-color: #7797ff;
+    background: linear-gradient(145deg, #253d70, #172747);
+    box-shadow: 0 0 25px #547aff35;
+}
+
+/* CORRECT ANSWER */
+
+#answersContainer button.correct,
+#answersContainer button.correct-answer {
+    border-color: #32d99a;
+    background: linear-gradient(145deg, #124c3b, #102c2a);
+    box-shadow: 0 0 25px #32d99a25;
+}
+
+#answersContainer button.correct .answer-letter,
+#answersContainer button.correct-answer .answer-letter {
+    color: #ffffff;
+    background: #159c70;
+    border-color: #43e6ae;
+}
+
+/* WRONG ANSWER */
+
+#answersContainer button.wrong,
+#answersContainer button.wrong-answer {
+    border-color: #ff637b;
+    background: linear-gradient(145deg, #572438, #291827);
+    box-shadow: 0 0 25px #ff526b20;
+}
+
+#answersContainer button.wrong .answer-letter,
+#answersContainer button.wrong-answer .answer-letter {
+    color: white;
+    background: #c63e5c;
+    border-color: #ff8294;
+}
+
+/* DISABLED ANSWERS */
+
+#answersContainer button:disabled {
+    cursor: default;
+}
+
+/* NEXT QUESTION */
+
+#nextButton {
+    min-width: 240px;
+    padding: 17px 30px;
+
+    color: white;
+    background: linear-gradient(110deg, #477cff, #9259f5);
+
+    border: none;
+    border-radius: 15px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 900;
+
+    cursor: pointer;
+    box-shadow: 0 10px 30px #536bff35;
+    transition: .25s ease;
+}
+
+#nextButton:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 38px #536bff55;
+}
+
+#nextButton:active {
+    transform: scale(.97);
+}
+
+/* EXIT */
+
+#exitQuizButton {
+    margin-top: 25px;
+    padding: 12px 23px;
+    color: #9ba9c5;
+    background: #111a2a;
+    border: 1px solid #293750;
+    border-radius: 12px;
+    font-family: inherit;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+#exitQuizButton:hover {
+    color: white;
+    border-color: #819aff;
+    background: #1b2943;
+}
+
+/* ANIMATION */
+
+@keyframes quizEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#quizScreen {
+    animation: quizEntrance .5s ease both;
+}
+
+#answersContainer button {
+    animation: quizEntrance .45s ease both;
+}
+
+#answersContainer button:nth-child(2) {
+    animation-delay: .05s;
+}
+
+#answersContainer button:nth-child(3) {
+    animation-delay: .1s;
+}
+
+#answersContainer button:nth-child(4) {
+    animation-delay: .15s;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    #quizScreen {
+        padding: 35px 16px;
+    }
+
+    #answersContainer {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #answersContainer button {
+        min-height: 70px;
+        padding: 15px;
+        font-size: 14px;
+    }
+
+    #questionText {
+        font-size: 21px;
+    }
+
+    #nextButton {
+        width: 100%;
+    }
+}
+
+
+/* BIGGER QUESTION TEXT */
+
+#questionText {
+    font-size: clamp(27px, 3.8vw, 39px);
+    line-height: 1.7;
+    font-weight: 900;
+    letter-spacing: .3px;
+    padding: 12px 5px;
+}
+
+/* BIGGER QUESTION CARD */
+
+#quizScreen .question-card {
+    max-width: 1050px;
+    min-height: 230px;
+    padding: 55px 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* BIGGER ANSWER TEXT */
+
+#answersContainer button {
+    min-height: 100px;
+    font-size: 19px;
+    padding: 25px 28px;
+}
+
+#answersContainer button .answer-letter {
+    width: 49px;
+    height: 49px;
+    min-width: 49px;
+    font-size: 18px;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    #questionText {
+        font-size: 25px;
+    }
+
+    #quizScreen .question-card {
+        min-height: 190px;
+        padding: 30px 20px;
+    }
+
+    #answersContainer button {
+        min-height: 78px;
+        font-size: 16px;
+    }
+}
+
+
+/* =====================================
+   RESULT SCREEN — CENTERED DESIGN
+===================================== */
+
+#resultScreen {
+    min-height: 100vh;
+    width: 100%;
+    padding: 50px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 20%, #1b3260 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, #351b55 0%, transparent 40%),
+        #070b16;
+    color: white;
+}
+
+#resultScreen > * {
+    position: relative;
+    z-index: 1;
+}
+
+#resultScreen h1,
+#resultScreen h2 {
+    text-align: center;
+    color: #ffffff;
+    font-size: clamp(27px, 4vw, 42px);
+    font-weight: 950;
+    margin: 0 0 25px;
+}
+
+#finalScore {
+    font-size: clamp(42px, 7vw, 65px);
+    font-weight: 950;
+    color: #91aaff;
+    text-align: center;
+    margin: 15px 0 30px;
+    text-shadow: 0 0 30px #688aff55;
+}
+
+/* RESULT STATISTICS */
+
+#resultScreen .result-stats {
+    width: 100%;
+    max-width: 750px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 20px auto 30px;
+}
+
+#resultScreen .result-stat {
+    padding: 25px 15px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #17243b, #101827);
+    border: 1px solid #30415f;
+    text-align: center;
+}
+
+#correctAnswers,
+#wrongAnswers,
+#percentage {
+    display: block;
+    font-size: 35px;
+    font-weight: 950;
+    color: #a9bbff;
+    margin-bottom: 10px;
+}
+
+#correctAnswers {
+    color: #43dfa5;
+}
+
+#wrongAnswers {
+    color: #ff7186;
+}
+
+#resultScreen .result-stat span {
+    color: #aab5cc;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+/* RESULT MESSAGE */
+
+#resultMessage {
+    max-width: 650px;
+    margin: 10px auto 30px;
+    padding: 20px 28px;
+    color: #cbd5f3;
+    background: #17233a;
+    border: 1px solid #34496e;
+    border-radius: 16px;
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* RESULT BUTTONS */
+
+#homeButton,
+#newQuizButton {
+    min-width: 230px;
+    padding: 17px 25px;
+    margin: 8px;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+#homeButton {
+    background: linear-gradient(110deg, #477cff, #8259f4);
+    box-shadow: 0 10px 28px #526dff35;
+}
+
+#newQuizButton {
+    background: linear-gradient(110deg, #159c79, #32c99b);
+    box-shadow: 0 10px 28px #20bd9130;
+}
+
+#homeButton:hover,
+#newQuizButton:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.15);
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    #resultScreen {
+        padding: 35px 15px;
+    }
+
+    #resultScreen .result-stats {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+    }
+
+    #resultScreen .result-stat {
+        padding: 20px;
+    }
+
+    #homeButton,
+    #newQuizButton {
+        width: 100%;
+        max-width: 350px;
+        margin: 7px 0;
+    }
+}

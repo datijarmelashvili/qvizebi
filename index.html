@@ -1,83 +1,178 @@
+
 <!DOCTYPE html>
 <html lang="ka">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b16">
   <title>QUIZ MASTER PRO</title>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
 </head>
 <body>
 
-  <canvas id="effectsCanvas"></canvas>
-  <div id="mouseGlow"></div>
-
   <main class="app">
 
+    <!-- მთავარი ეკრანი -->
     <section id="homeScreen" class="screen active">
-      <div class="brand">QUIZ <span>MASTER</span></div>
-      <p class="subtitle">PROGRAMMING CHALLENGE</p>
+      <div class="home-content">
+        <div class="logo">Q<span>M</span></div>
+        <p class="eyebrow">THE ULTIMATE KNOWLEDGE CHALLENGE</p>
+        <h1>QUIZ MASTER <span>PRO</span></h1>
+        <p class="subtitle">
+          გამოსცადე შენი ცოდნა 12 სხვადასხვა საგანში.
+        </p>
 
-      <div class="stats">
-        <div class="stat-card">
-          <span id="played">0</span>
-          <small>თამაშები</small>
-        </div>
-        <div class="stat-card">
-          <span id="best">0%</span>
-          <small>საუკეთესო შედეგი</small>
-        </div>
+        <button id="startButton" class="primary-button">
+          ქვიზის დაწყება
+        </button>
+
+        <button id="resetButton" class="secondary-button">
+          ნულიდან დაწყება
+        </button>
       </div>
-
-      <h2>აირჩიე საგანი</h2>
-      <div id="subjects" class="subjects"></div>
-
-      <button id="startBtn" class="main-btn">დაწყება</button>
-      <p id="homeMessage"></p>
     </section>
 
-    <section id="quizScreen" class="screen">
-      <div class="quiz-top">
-        <button id="exitBtn" class="small-btn">← გასვლა</button>
-        <span id="scoreDisplay">ქულა: 0</span>
-      </div>
+    <!-- საგნების არჩევა -->
+    <section id="subjectScreen" class="screen">
+      <header class="screen-header">
+        <p class="eyebrow">STEP 01</p>
+        <h2>აირჩიე საგანი</h2>
+        <p>რომელ სფეროში გინდა ცოდნის გამოცდა?</p>
+      </header>
 
-      <div class="progress-info">
-        <span id="questionNumber">კითხვა 1 / 10</span>
-        <span id="progressPercent">0%</span>
-      </div>
+      <div id="subjectsContainer" class="subjects-grid"></div>
+
+      <button class="back-button" onclick="backToHome()">
+        ← უკან
+      </button>
+    </section>
+
+    <!-- სირთულის არჩევა -->
+    <section id="difficultyScreen" class="screen">
+      <header class="screen-header">
+        <p class="eyebrow">STEP 02</p>
+        <h2>აირჩიე სირთულე</h2>
+        <p>შეარჩიე შენთვის სასურველი დონე.</p>
+      </header>
+
+      <div id="difficultyContainer" class="difficulty-grid"></div>
+
+      <button class="back-button" onclick="backToSubjects()">
+        ← საგნები
+      </button>
+    </section>
+
+    <!-- კითხვების რაოდენობა -->
+    <section id="countScreen" class="screen">
+      <header class="screen-header">
+        <p class="eyebrow">STEP 03</p>
+        <h2>რამდენი კითხვა გინდა?</h2>
+        <p>აირჩიე ქვიზის კითხვების რაოდენობა.</p>
+      </header>
+
+      <div id="questionCountContainer" class="count-grid"></div>
+
+      <p id="availableQuestionsInfo" class="available-info"></p>
+
+      <button class="back-button" onclick="backToDifficulty()">
+        ← სირთულე
+      </button>
+    </section>
+
+    <!-- ქვიზის ეკრანი -->
+    <section id="quizScreen" class="screen">
+      <header class="quiz-header">
+        <div>
+          <p class="eyebrow">QUIZ IN PROGRESS</p>
+          <h2 id="quizSubject">ქვიზი</h2>
+        </div>
+
+        <div class="question-counter">
+          <span id="questionNumber">1</span>
+          <span>/</span>
+          <span id="totalQuestions">10</span>
+        </div>
+      </header>
 
       <div class="progress-track">
-        <div id="progressBar"></div>
+        <div id="progressBar" class="progress-bar"></div>
       </div>
+
+      <p id="progressText" class="progress-text">
+        კითხვა 1 / 10
+      </p>
 
       <div class="question-card">
-        <h2 id="questionText">კითხვა</h2>
-        <div id="answers" class="answers"></div>
+        <p class="question-label">QUESTION</p>
+        <h3 id="questionText">კითხვა ჩაიტვირთება...</h3>
       </div>
 
-      <p id="answerFeedback"></p>
-      <button id="nextBtn" class="main-btn" disabled>შემდეგი კითხვა</button>
+      <div id="answersContainer" class="answers-container"></div>
+
+      <button id="nextButton" class="primary-button" disabled>
+        შემდეგი კითხვა →
+      </button>
+
+      <button id="exitQuizButton" class="back-button">
+        ქვიზიდან გასვლა
+      </button>
     </section>
 
+    <!-- შედეგების ეკრანი -->
     <section id="resultScreen" class="screen">
-      <div id="resultAnimation"></div>
-      <h1 id="resultTitle">შედეგი</h1>
-      <div id="finalScore">0%</div>
 
-      <div class="result-stats">
-        <div><span id="correctAnswers">0</span><small>სწორი</small></div>
-        <div><span id="wrongAnswers">0</span><small>არასწორი</small></div>
-        <div><span id="totalAnswers">10</span><small>სულ</small></div>
+      <div class="result-content">
+
+        <p class="eyebrow">QUIZ COMPLETED</p>
+
+        <h2>ქვიზი დასრულებულია!</h2>
+
+        <div class="result-score">
+          <span id="finalScore">0</span>
+          <small>ქულა</small>
+        </div>
+
+        <div class="result-stats">
+
+          <div class="stat-card">
+            <span id="correctAnswers">0</span>
+            <p>სწორი პასუხი</p>
+          </div>
+
+          <div class="stat-card">
+            <span id="wrongAnswers">0</span>
+            <p>არასწორი პასუხი</p>
+          </div>
+
+          <div class="stat-card">
+            <span id="percentage">0%</span>
+            <p>შედეგი</p>
+          </div>
+
+        </div>
+
+        <p id="resultMessage" class="result-message"></p>
+
+        <!-- სამივე ღილაკი -->
+        <div class="result-buttons">
+
+          <button id="homeButton" class="primary-button">
+            მთავარ გვერდზე დაბრუნება
+          </button>
+
+          <button id="newQuizButton" class="secondary-button">
+            ახალი ქვიზი
+          </button>
+
+        </div>
+
       </div>
 
-      <p id="resultMessage"></p>
-      <button id="restartBtn" class="main-btn">თავიდან თამაში</button>
-      <button id="homeBtn" class="small-btn">მთავარ გვერდზე დაბრუნება</button>
-      <div id="confetti"></div>
     </section>
 
   </main>
+
+  <script src="script.js"></script>
+
 </body>
 </html>
