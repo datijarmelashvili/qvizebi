@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QUIZ MASTER PRO</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
+</head>
+<body>
+
+  <canvas id="effectsCanvas"></canvas>
+  <div id="mouseGlow"></div>
+
+  <main class="app">
+
+    <section id="homeScreen" class="screen active">
+      <div class="brand">QUIZ <span>MASTER</span></div>
+      <p class="subtitle">PROGRAMMING CHALLENGE</p>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span id="played">0</span>
+          <small>თამაშები</small>
+        </div>
+        <div class="stat-card">
+          <span id="best">0%</span>
+          <small>საუკეთესო შედეგი</small>
+        </div>
+      </div>
+
+      <h2>აირჩიე საგანი</h2>
+      <div id="subjects" class="subjects"></div>
+
+      <button id="startBtn" class="main-btn">დაწყება</button>
+      <p id="homeMessage"></p>
+    </section>
+
+    <section id="quizScreen" class="screen">
+      <div class="quiz-top">
+        <button id="exitBtn" class="small-btn">← გასვლა</button>
+        <span id="scoreDisplay">ქულა: 0</span>
+      </div>
+
+      <div class="progress-info">
+        <span id="questionNumber">კითხვა 1 / 10</span>
+        <span id="progressPercent">0%</span>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressBar"></div>
+      </div>
+
+      <div class="question-card">
+        <h2 id="questionText">კითხვა</h2>
+        <div id="answers" class="answers"></div>
+      </div>
+
+      <p id="answerFeedback"></p>
+      <button id="nextBtn" class="main-btn" disabled>შემდეგი კითხვა</button>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div id="resultAnimation"></div>
+      <h1 id="resultTitle">შედეგი</h1>
+      <div id="finalScore">0%</div>
+
+      <div class="result-stats">
+        <div><span id="correctAnswers">0</span><small>სწორი</small></div>
+        <div><span id="wrongAnswers">0</span><small>არასწორი</small></div>
+        <div><span id="totalAnswers">10</span><small>სულ</small></div>
+      </div>
+
+      <p id="resultMessage"></p>
+      <button id="restartBtn" class="main-btn">თავიდან თამაში</button>
+      <button id="homeBtn" class="small-btn">მთავარ გვერდზე დაბრუნება</button>
+      <div id="confetti"></div>
+    </section>
+
+  </main>
+</body>
+</html>
