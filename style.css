@@ -2574,3 +2574,98 @@ body::after {
     font-size: 25px;
   }
 }
+
+#exitQuizButton {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
+        overscroll-behavior-x: none;
+    }
+
+    .app {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+#questionText,
+.question-text,
+.question-title,
+.answer-btn,
+.option-btn {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  overflow-wrap: anywhere;
+  height: auto !important;
+  max-height: none !important;
+}
+
+/* კითხვებისა და პასუხების სრული ტექსტი */
+#questionText,
+.question-text,
+.question-title,
+.answer-btn,
+.option-btn,
+.answer-btn span,
+.option-btn span {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  height: auto !important;
+  max-height: none !important;
+  line-height: 1.5 !important;
+  box-sizing: border-box;
+}
+
+.answer-btn,
+.option-btn {
+  min-height: 60px;
+  padding: 14px 16px !important;
+  text-align: left;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  #questionText,
+  .question-text,
+  .question-title {
+    font-size: 19px !important;
+  }
+
+  .answer-btn,
+  .option-btn {
+    font-size: 15px !important;
+    min-height: 54px;
+    padding: 12px !important;
+  }
+}
+
+@media screen and (max-width: 600px) {
+
+    #subjectsContainer {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    #subjectsContainer .subject-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+        padding: 14px 8px;
+        text-align: center;
+    }
+
+}
